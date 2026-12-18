@@ -80,6 +80,7 @@ namespace Jakaria.SessionComponents
                 ["SetWaterRadius"] = new Func<MyPlanet, float, bool>(SetWaterRadius),
                 ["SetSeaLevel"] = new Func<MyPlanet, double, bool>(SetSeaLevel),
                 ["CreateWater"] = new Func<MyPlanet, bool>(CreateWater),
+                ["SetForceRender"] = new Func<MyPlanet, bool, bool>(SetForceRender),
             };
 
             DragClientAPI.Init();
@@ -357,6 +358,20 @@ namespace Jakaria.SessionComponents
                 return false;
 
             water.Settings.Radius = MathHelper.Clamp(radius, 0.1f, 1.75f);
+            _syncComponent.SyncClients(water);
+            return true;
+        }
+
+        public bool SetForceRender(MyPlanet planet, bool forceRender)
+        {
+            if (planet == null || _syncComponent == null || !MyAPIGateway.Session.IsServer)
+                return false;
+
+            WaterComponent water;
+            if (!planet.Components.TryGet<WaterComponent>(out water))
+                return false;
+
+            water.Settings.ForceRender = forceRender;
             _syncComponent.SyncClients(water);
             return true;
         }

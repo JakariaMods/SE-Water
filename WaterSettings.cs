@@ -97,6 +97,9 @@ namespace Jakaria
         [ProtoMember(76), XmlElement]
         public float CurrentScale;
 
+        [ProtoMember(85), XmlElement]
+        public bool ForceRender;
+
         [ProtoIgnore]//[ProtoMember(80), XmlElement]
         public bool Volumetric;
 

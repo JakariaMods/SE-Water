@@ -113,6 +113,10 @@
 
         public static string ToggleLighting = "Toggled lighting.";
 
+        public static string GetForceRender = "The water's force render is '{0}'.";
+        public static string SetForceRender = "Set the water's force render to '{0}'.";
+        public static string SetForceRenderNoParse = "Couldn't parse force render '{0}', use true or false.";
+
         public static string GetCollectRate = "The water's collection rate is '{0}'.";
         public static string SetCollectRate = "Set the water's collection rate to '{0}'.";
         public static string SetCollectRateNoParse = "Couldn't parse collection rate '{0}'.";

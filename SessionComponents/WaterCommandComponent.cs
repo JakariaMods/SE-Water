@@ -260,6 +260,14 @@ namespace Jakaria.SessionComponents
                 PromoteLevel = MyPromoteLevel.SpaceMaster,
                 RequireWater = true,
             };
+            _commands["wforcerender"] = new Command(CommandForceRender)
+            {
+                Description = "Gets or sets whether the water is drawn past the render distance limit.",
+                PromoteLevel = MyPromoteLevel.SpaceMaster,
+                MinArgs = 1,
+                MaxArgs = 2,
+                RequireWater = true,
+            };
             _commands["wtexturelist"] = _commands["wtextures"] = new Command(CommandTextures)
             {
                 Description = "Gets a list of all available textures.",
@@ -1003,6 +1011,26 @@ namespace Jakaria.SessionComponents
             commandArgs.Water.Settings.Lit = !commandArgs.Water.Settings.Lit;
             _syncComponent.SyncClients(commandArgs.Water);
             WaterUtils.SendMessage(WaterTexts.ToggleLighting, commandArgs.User);
+        }
+        private void CommandForceRender(string[] args, CommandArgs commandArgs)
+        {
+            if (args.Length == 1)
+            {
+                WaterUtils.SendMessage(string.Format(WaterTexts.GetForceRender, commandArgs.Water.Settings.ForceRender), commandArgs.User);
+            }
+
+            if (args.Length == 2)
+            {
+                bool forceRender;
+                if (bool.TryParse(WaterUtils.ValidateCommandData(args[1]), out forceRender))
+                {
+                    commandArgs.Water.Settings.ForceRender = forceRender;
+                    _syncComponent.SyncClients(commandArgs.Water);
+                    WaterUtils.SendMessage(string.Format(WaterTexts.SetForceRender, commandArgs.Water.Settings.ForceRender), commandArgs.User);
+                }
+                else
+                    WaterUtils.SendMessage(string.Format(WaterTexts.SetForceRenderNoParse, args[1]), commandArgs.User);
+            }
         }
 
         private void CommandTextures(string[] args, CommandArgs commandArgs)

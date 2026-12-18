@@ -118,7 +118,7 @@ namespace Jakaria.Components
                 return;
 
             double distanceToSurface = Vector3D.Distance(_renderSessionComponent.CameraPosition, Water.WorldMatrix.Translation) - Water.Radius;
-            if (distanceToSurface > WaterData.MaxRenderDistance)
+            if (!Water.Settings.ForceRender && distanceToSurface > WaterData.MaxRenderDistance)
                 return;
 
             _modifier = WaterUtils.GetWaveModifier(_renderSessionComponent.CameraPosition);
