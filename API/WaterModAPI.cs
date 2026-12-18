@@ -43,6 +43,7 @@ namespace Jakaria.API
         private static Func<MyPlanet, float, bool> _SetWaterRadius;
         private static Func<MyPlanet, double, bool> _SetSeaLevel;
         private static Func<MyPlanet, bool> _CreateWater;
+        private static Func<MyPlanet, bool, bool> _SetForceRender;
         private static Func<Vector3D, MyPlanet, Vector3D> _GetUpDirection;
         private static Func<MyPlanet, bool> _HasWater;
         private static Func<Vector3D, MyCubeSize, MyPlanet, float> _GetBuoyancyMultiplier;
@@ -163,6 +164,8 @@ namespace Jakaria.API
         /// Server only. Creates water on a planet. False if it already has water, or called on a client
         /// </summary>
         public static bool CreateWater(MyPlanet planet) => _CreateWater?.Invoke(planet) ?? false;
+
+        public static bool SetForceRender(MyPlanet planet, bool forceRender) => _SetForceRender?.Invoke(planet, forceRender) ?? false;
 
         /// <summary>
         /// Gets the up direction at the position
@@ -323,6 +326,7 @@ namespace Jakaria.API
                         _SetWaterRadius = TryGetMethod<Func<MyPlanet, float, bool>>(ModAPIMethods, "SetWaterRadius");
                         _SetSeaLevel = TryGetMethod<Func<MyPlanet, double, bool>>(ModAPIMethods, "SetSeaLevel");
                         _CreateWater = TryGetMethod<Func<MyPlanet, bool>>(ModAPIMethods, "CreateWater");
+                        _SetForceRender = TryGetMethod<Func<MyPlanet, bool, bool>>(ModAPIMethods, "SetForceRender");
 
                         _GetUpDirection = TryGetMethod<Func<Vector3D, MyPlanet, Vector3D>>(ModAPIMethods, "GetUpDirection");
                         _HasWater = TryGetMethod<Func<MyPlanet, bool>>(ModAPIMethods, "HasWater");
