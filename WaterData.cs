@@ -13,7 +13,7 @@ namespace Jakaria
 {
     public static class WaterData
     {
-        public const string Version = "3.24";
+        public const string Version = "3.25";
         public const bool EarlyAccess = false;
 
         static WaterData()
@@ -61,6 +61,7 @@ namespace Jakaria
         };
 
         public const int MinWaterSplitRadius = 3; //The minimum radius the water can be. It will not split if it's less
+        public const double MaxRenderDistance = 2100000; //Water surfaces further than this from the camera are not drawn
 
         //Sounds
         public static readonly MySoundPair EnvironmentUnderwaterSound = new MySoundPair("JUnderwater");

@@ -122,6 +122,9 @@ namespace Jakaria.Components
             CameraAltitude = Water.GetDepthLocal(ref LocalCameraPosition, ref _modifier);
             DistanceToHorizon = CameraAltitude < 0 ? 250 : Math.Max(Math.Sqrt((Math.Pow(Math.Max(CameraAltitude, 25) + Water.Radius, 2)) - (Water.Radius * Water.Radius)), 500);
 
+            if (LocalCameraPosition.Length() > WaterData.MaxRenderDistance)
+                return;
+
             if (double.IsPositiveInfinity(CameraAltitude) || double.IsNegativeInfinity(CameraAltitude))
             {
                 Vector3 local = (Vector3)LocalCameraPosition;
